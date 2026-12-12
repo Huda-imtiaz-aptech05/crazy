@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:#faf8f7;color:#292536}
+header{
+ position:sticky;top:0;z-index:10;background:#fffafc;
+ padding:18px 7%;display:flex;justify-content:space-between;
+ align-items:center;box-shadow:0 4px 25px #d8b9c522
+}
+.logo{font-size:24px;font-weight:800;color:#a65c86}
+.logo span{color:#d8a76c}
+nav a{margin-left:18px;text-decoration:none;color:#554653;font-size:13px}
+nav a:hover{color:#c16b9b}
+.hero{
+ min-height:85vh;padding:70px 8%;display:flex;align-items:center;
+ justify-content:space-between;gap:40px;
+ background:linear-gradient(120deg,#fff0f5,#f5edff,#edf9f7)
+}
+.hero-text{max-width:550px}
+.hero small{letter-spacing:4px;color:#b46e98}
+.hero h1{font-size:55px;line-height:1.2;margin:20px 0;color:#49384b}
+.hero h1 span{color:#c47aa5}
+.hero p{color:#817482;line-height:1.9;margin-bottom:25px}
+.btn{
+ display:inline-block;background:linear-gradient(90deg,#c77da6,#a58bd1);
+ color:white;padding:13px 28px;border-radius:30px;text-decoration:none;
+ box-shadow:0 8px 20px #c77da644;transition:.3s
+}
+.btn:hover{transform:translateY(-5px)}
+.hero-image{
+ width:420px;height:440px;border-radius:48% 48% 25px 25px;
+ background:#fff;box-shadow:0 20px 60px #cba6c444;
+ display:flex;align-items:center;justify-content:center;overflow:hidden
+}
+.hero-image img{width:100%;height:100%;object-fit:cover}
+section{padding:80px 8%}
+.heading{text-align:center;margin-bottom:45px}
+.heading small{color:#bb76a0;letter-spacing:4px}
+.heading h2{font-size:36px;color:#4e4050;margin-top:10px}
+.heading h2 span{color:#c47aa5}
+.about{
+ display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center
+}
+.about img{width:100%;height:330px;object-fit:cover;border-radius:25px}
+.about-text{padding:30px}
+.about-text h2{font-size:32px;color:#a65c86;margin-bottom:15px}
+.about-text p{line-height:2;color:#817482}
+.products{background:#fff4f8}
+.product-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px
+}
+.card{
+ background:white;padding:15px;border-radius:22px;
+ box-shadow:0 8px 30px #c9a8bc22;transition:.4s;text-align:center
+}
+.card:hover{transform:translateY(-10px);box-shadow:0 15px 35px #c78bb344}
+.card img{
+ width:100%;height:230px;object-fit:cover;border-radius:16px;
+ background:#f8f1f5
+}
+.card h3{margin:18px 0 8px;color:#76506a}
+.card p{font-size:13px;color:#998c98;line-height:1.7}
+.collection{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px
+}
+.collection img{
+ width:100%;height:270px;object-fit:cover;border-radius:25px;
+ box-shadow:0 10px 30px #c9a8bc33;transition:.3s
+}
+.collection img:hover{transform:scale(1.03)}
+.collection h3{text-align:center;margin-top:15px;color:#8d5e7b}
+.price-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px
+}
+.price-card{
+ background:linear-gradient(145deg,#fff0f5,#f3edff);
+ border:1px solid white;border-radius:25px;padding:35px;text-align:center;
+ box-shadow:0 10px 30px #c9a8bc22
+}
+.price-card h3{color:#a65c86}
+.price-card h2{font-size:28px;margin:15px;color:#66516a}
+.price-card p{color:#887b89;line-height:2;font-size:13px}
+.gallery{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px
+}
+.gallery img{
+ width:100%;height:190px;object-fit:cover;border-radius:18px;
+ transition:.3s
+}
+.gallery img:hover{transform:scale(1.04)}
+.feedback{
+ max-width:750px;margin:auto;text-align:center;padding:40px;
+ background:linear-gradient(130deg,#fff0f5,#f1edff);
+ border-radius:25px;color:#766779;line-height:2
+}
+.feedback h3{color:#ad6b91;margin:15px}
+.contact{
+ display:grid;grid-template-columns:1fr 1fr;gap:25px
+}
+.contact-info,.contact-form{
+ background:#fff4f8;padding:30px;border-radius:22px
+}
+.contact-info p{margin:18px 0;color:#766779}
+input,textarea{
+ width:100%;padding:14px;margin:9px 0;border:1px solid #ead7e3;
+ border-radius:12px;background:white;font-family:inherit
+}
+textarea{height:110px}
+button{
+ padding:13px 25px;border:0;border-radius:25px;
+ background:linear-gradient(90deg,#c77da6,#a58bd1);
+ color:white;cursor:pointer
+}
+.sitemap{text-align:center;line-height:3}
+.sitemap a{color:#a65c86;text-decoration:none;margin:10px}
+footer{
+ background:#49384b;color:white;text-align:center;padding:30px;line-height:2
+}
+footer span{color:#f2b9d6}
+@media(max-width:800px){
+ header{flex-direction:column;gap:15px}
+ nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+ nav a{margin:0}
+ .hero{flex-direction:column;text-align:center}
+ .hero h1{font-size:40px}
+ .hero-image{width:100%;max-width:400px;height:350px}
+ .about,.contact{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">PETBOT <span>PLASTICS</span></div>
+ <nav>
+  <a href="#home">Home</a><a href="#about">About</a>
+  <a href="#products">Products</a><a href="#collection">Bottles & Jars</a>
+  <a href="#pricing">Pricing</a><a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <div class="hero-text">
+  <small>PREMIUM PLASTIC PACKAGING</small>
+  <h1>Beautiful Packaging.<br><span>Perfect Quality.</span></h1>
+  <p>Discover elegant plastic bottles and jars made for modern brands. Quality, creativity and beautiful design in every detail.</p>
+  <a href="#products" class="btn">Explore Collection →</a>
+ </div>
+ <div class="hero-image">
+  <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800" alt="Water bottle">
+ </div>
+</div>
+
+<section id="about">
+ <div class="about">
+  <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800" alt="Product packaging">
+  <div class="about-text">
+   <h2>About PetBot Plastics</h2>
+   <p>We create stylish and reliable plastic packaging solutions. Our goal is to combine modern designs, excellent quality and customer satisfaction in every product.</p>
+   <br><a href="#contact" class="btn">Discover More</a>
+  </div>
+ </div>
+</section>
+
+<section class="products" id="products">
+ <div class="heading"><small>OUR COLLECTION</small><h2>Our <span>Products</span></h2></div>
+ <div class="product-grid">
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600" alt="Plastic water bottle">
+   <h3>Water Bottles</h3><p>Modern and durable bottle designs.</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600" alt="Cosmetic packaging">
+   <h3>Cosmetic Bottles</h3><p>Elegant packaging for beauty products.</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600" alt="Beauty containers">
+   <h3>Plastic Containers</h3><p>Practical and attractive containers.</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600" alt="Reusable bottle">
+   <h3>Custom Bottles</h3><p>Packaging made for your brand.</p>
+  </div>
+ </div>
+</section>
+
+<section id="collection">
+ <div class="heading"><small>EXPLORE OUR RANGE</small><h2>Bottles & <span>Jars</span></h2></div>
+ <div class="collection">
+  <div><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=700" alt="Bottle collection"><h3>Premium Bottles</h3></div>
+  <div><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700" alt="Packaging collection"><h3>Elegant Containers</h3></div>
+  <div><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=700" alt="Cosmetic containers"><h3>Beauty Jars</h3></div>
+ </div>
+</section>
+
+<section class="products" id="pricing">
+ <div class="heading"><small>OUR PRICING</small><h2>Flexible <span>Pricing</span></h2></div>
+ <div class="price-grid">
+  <div class="price-card"><h3>Basic</h3><h2>Custom</h2><p>Standard designs<br>Quality material<br>Flexible quantities</p></div>
+  <div class="price-card"><h3>Premium</h3><h2>Custom</h2><p>Special designs<br>Premium finish<br>Bulk orders</p></div>
+  <div class="price-card"><h3>Business</h3><h2>Custom</h2><p>Brand packaging<br>Custom solutions<br>Business orders</p></div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="heading"><small>OUR WORK</small><h2>Product <span>Gallery</span></h2></div>
+ <div class="gallery">
+  <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500" alt="Bottle">
+  <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500" alt="Packaging">
+  <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500" alt="Containers">
+  <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500" alt="Water bottle">
+ </div>
+</section>
+
+<section>
+ <div class="heading"><small>CLIENT FEEDBACK</small><h2>What They <span>Say</span></h2></div>
+ <div class="feedback">
+  <div style="color:#d5a34e;font-size:25px">★★★★★</div>
+  <h3>Quality & Creativity!</h3>
+  <p>"Beautiful packaging, elegant presentation and an impressive experience. A wonderful concept for modern packaging."</p>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="heading"><small>CONTACT US</small><h2>Let's Talk <span>Business</span></h2></div>
+ <div class="contact">
+  <div class="contact-info">
+   <h2>Get In Touch</h2>
+   <p>✉ info@petbotplastics.com</p>
+   <p>☎ +92 300 0000000</p>
+   <p>⌖ Karachi, Pakistan</p>
+   <p>We are always happy to hear from you.</p>
+  </div>
+  <form class="contact-form" onsubmit="sendMessage(event)">
+   <input type="text" placeholder="Your Name" required>
+   <input type="email" placeholder="Your Email" required>
+   <input type="text" placeholder="Subject" required>
+   <textarea placeholder="Your Message" required></textarea>
+   <button type="submit">Send Message →</button>
+  </form>
+ </div>
+</section>
+
+<section>
+ <div class="heading"><small>EXPLORE</small><h2>Site <span>Map</span></h2></div>
+ <div class="sitemap">
+  <a href="#home">Home</a><a href="#about">About</a>
+  <a href="#products">Products</a><a href="#collection">Bottles & Jars</a>
+  <a href="#pricing">Pricing</a><a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+ </div>
+</section>
+
+<footer>
+ <h2>PETBOT <span>PLASTICS</span></h2>
+ <p>Beautiful Packaging. Perfect Quality.</p>
+ <p>© 2026 PetBot Plastics. All Rights Reserved.</p>
+</footer>
+
+<script>
+function sendMessage(event){
+ event.preventDefault();
+ alert("Thank you! Your message has been received.");
+ event.target.reset();
+}
+</script>
+</body>
+
+</head>
+<body>
+</body>
+</html>
